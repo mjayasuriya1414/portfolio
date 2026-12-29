@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayasuriya M — B.E. EEE | IoT & Embedded Systems Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Mr+De+Haviland&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --bg-card: #ece7df;
+      --ink: #141414;
+      --muted: #5a5550;
+      --accent: #c85a3f;
+      --border: #dcd5cb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .asterisk {
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .topbar-right:hover {
+      color: var(--accent);
+    }
+
+    .arrow-line {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .giant-title {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(72px, 16.5vw, 224px);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      text-align: center;
+      color: var(--ink);
+      user-select: none;
+      margin-top: 4px;
+    }
+
+    .side-label {
+      position: absolute;
+      top: 52%;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .side-label.left {
+      left: 4px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .side-label.right {
+      right: 4px;
+      transform: translateY(-50%);
+    }
+
+    .side-label span.dash {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+      display: inline-block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: end;
+      gap: 24px;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+      padding: 0 28px;
+    }
+
+    .hero-intro {
+      padding-bottom: 24px;
+    }
+
+    .hello {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(46px, 5.5vw, 76px);
+      font-weight: 500;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero-role {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 380px;
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      font-family: "Mr De Haviland", cursive;
+      font-size: 46px;
+      color: var(--ink);
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Hero Visual (Portrait + Terracotta Circle + Circular Badge) */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 440px;
+    }
+
+    .terracotta-circle {
+      position: absolute;
+      width: clamp(270px, 34vw, 390px);
+      height: clamp(270px, 34vw, 390px);
+      border-radius: 50%;
+      background-color: var(--accent);
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-52%);
+      z-index: 1;
+    }
+
+    .portrait-img {
+      position: relative;
+      z-index: 2;
+      width: clamp(280px, 36vw, 420px);
+      max-height: 500px;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.03);
+    }
+
+    .stamp-badge {
+      position: absolute;
+      top: 46%;
+      right: 4%;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(20, 20, 20, 0.08);
+    }
+
+    .stamp-ring {
+      position: absolute;
+      inset: 4px;
+      animation: spin 18s linear infinite;
+    }
+
+    .stamp-center {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.25;
+      padding: 0 12px;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Section Header Pattern */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 3.6vw, 46px);
+      font-weight: 500;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    .section-link {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-link:hover {
+      color: var(--accent);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+    }
+
+    .project-thumb.dark {
+      background: linear-gradient(145deg, #171717 0%, #262220 100%);
+      color: #f4f1ec;
+    }
+
+    .project-thumb.warm {
+      background: linear-gradient(145deg, #c85a3f 0%, #8f3924 100%);
+      color: #f4f1ec;
+    }
+
+    .project-thumb.light {
+      background: linear-gradient(145deg, #e7e1d7 0%, #d9d0c3 100%);
+      color: #141414;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .project-thumb h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .project-thumb p {
+      font-size: 12px;
+      opacity: 0.82;
+      line-height: 1.45;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .project-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      color: var(--accent);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .project-info strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .project-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Skills, Quote & Work Process */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .skill-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .skill-bar {
+      height: 3px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .quote-box {
+      padding: 8px 10px;
+    }
+
+    .quote-mark {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 64px;
+      line-height: 0.6;
+      color: var(--border);
+      margin-bottom: 14px;
+    }
+
+    .quote-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(24px, 2.4vw, 31px);
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .quote-caption {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .process-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .process-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .process-item h4 {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .process-item p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Education & Highlights (3-Card Row like Reference) */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .highlight-kicker {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .highlight-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .highlight-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .highlight-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Footer / Contact */
+    .footer {
+      padding: 56px 0 64px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .footer-cta h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 500;
+      line-height: 0.98;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .footer-cta h2 span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .footer-cta p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 300px;
+    }
+
+    .qr-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .qr-box {
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      max-width: 110px;
+      line-height: 1.5;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      color: var(--accent);
+    }
+
+    .contact-dot {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .copyright {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .side-label {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        margin-top: -12px;
+        padding: 0;
+        text-align: left;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .section-header,
+      .projects-grid,
+      .expertise-grid,
+      .highlights-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-block {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="asterisk">*</span>
+        <span>B.E. EEE &bull; IoT &amp; Circuit Analyzer</span>
+      </div>
+      <a href="#contact" class="topbar-right">
+        <span>Open for Opportunities</span>
+        <span class="arrow-line">&rarr;</span>
+      </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="side-label left">
+        <span>Embedded Systems</span>
+        <span class="dash"></span>
+        <span>Circuit Analysis</span>
+      </div>
+      <div class="side-label right">
+        <span>IoT Engineering</span>
+        <span class="dash"></span>
+        <span>KPRIET Coimbatore</span>
+      </div>
+
+      <h1 class="giant-title">PORTFOLIO</h1>
+
+      <div class="hero-grid">
+        <div class="hero-intro">
+          <p class="hello">Hello, I'm</p>
+          <h2 class="hero-name">Jayasuriya<br />M</h2>
+          <p class="hero-role">Circuit Analyzer &amp; IoT-Based Systems Engineer</p>
+          <p class="hero-bio">
+            B.E. Electrical &amp; Electronics Engineering student at KPRIET, Coimbatore with 1+ year of hands-on experience in IoT, circuit analysis, and embedded systems. Driven to learn, build, and master every challenge from schematic to silicon.
+          </p>
+          <div class="signature">Jayasuriya M</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="terracotta-circle"></div>
+          <img
+            src="profile.png"
+            alt="Jayasuriya M"
+            class="portrait-img"
+          />
+          <div class="stamp-badge" aria-label="Open for new projects">
+            <svg class="stamp-ring" viewBox="0 0 100 100">
+              <defs>
+                <path
+                  id="circlePath"
+                  d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                />
+              </defs>
+              <text
+                font-size="7.2"
+                font-weight="600"
+                letter-spacing="2.2"
+                fill="#5a5550"
+              >
+                <textPath href="#circlePath">
+                  IOT &bull; EMBEDDED &bull; CIRCUITS &bull; KPRIET &bull;
+                </textPath>
+              </text>
+            </svg>
+            <div class="stamp-center">Open For<br />Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Selected<span>Projects</span></h2>
+        <p class="section-sub">
+          Practical hardware, embedded firmware, and IoT prototypes engineered for speed, reliability, and real-world impact.
+        </p>
+        <a
+          href="https://www.linkedin.com/in/jayasuriya-m-a3855a438?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="section-link"
+        >
+          View LinkedIn <span class="arrow-line">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 01 -->
+        <article class="project-card">
+          <div class="project-thumb dark">
+            <span class="project-tag">Embedded Systems &bull; Robotics</span>
+            <div>
+              <h3>High-Speed Advanced Line Follower</h3>
+              <p>
+                Precision sensor-array autonomous robot tuned for high-speed path tracking, sharp turns, and low-latency motor control.
+              </p>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-num">01</span>
+            <div class="project-info">
+              <strong>Line Follower Robot</strong>
+              <span>Embedded Systems &bull; Embedded C</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-card">
+          <div class="project-thumb warm">
+            <span class="project-tag">IoT &bull; Hardware Diagnostics</span>
+            <div>
+              <h3>IoT &amp; Circuit Analyzer Systems</h3>
+              <p>
+                1+ year of designing, testing, and troubleshooting connected IoT nodes and electronic circuit prototypes.
+              </p>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-num">02</span>
+            <div class="project-info">
+              <strong>Circuit &amp; IoT Prototyping</strong>
+              <span>Circuit Analysis &bull; Sensor Integration</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card">
+          <div class="project-thumb light">
+            <span class="project-tag">24-Hour Build Sprint</span>
+            <div>
+              <h3>Fusion 24-Hr Hackathon</h3>
+              <p>
+                Rapidly ideated, engineered, and pitched a working technical solution under intense 24-hour hackathon constraints.
+              </p>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-num">03</span>
+            <div class="project-info">
+              <strong>Fusion Hackathon</strong>
+              <span>Rapid Prototyping &bull; Teamwork</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills, Quote & Work Process -->
+    <section id="skills" class="section">
+      <div class="expertise-grid">
+        <!-- Left: Skills -->
+        <div>
+          <h2 class="section-title">Skills &amp;<span>Expertise</span></h2>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-row">
+                <span>Embedded C</span>
+                <span>92%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row">
+                <span>C Programming</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row">
+                <span>Circuit Analysis &amp; IoT</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row">
+                <span>Python</span>
+                <span>84%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 84%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row">
+                <span>Java</span>
+                <span>80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle: Philosophy Quote -->
+        <div class="quote-box">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote-text">
+            Everything I can learn and master — turning complex circuits and IoT concepts into reliable, high-performance systems.
+          </p>
+          <p class="quote-caption">&mdash; Jayasuriya M</p>
+        </div>
+
+        <!-- Right: 5-Step Work Process -->
+        <div class="process-list">
+          <div class="process-item">
+            <div class="process-icon">01</div>
+            <div>
+              <h4>Discover</h4>
+              <p>Analyze circuit requirements, hardware constraints, and system goals.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-icon">02</div>
+            <div>
+              <h4>Ideate</h4>
+              <p>Select microcontrollers, sensors, and optimal architecture.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-icon">03</div>
+            <div>
+              <h4>Design</h4>
+              <p>Draft schematics, pinouts, and clean embedded logic flow.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-icon">04</div>
+            <div>
+              <h4>Develop</h4>
+              <p>Build hardware circuits and write efficient Embedded C, Python, or Java code.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-icon">05</div>
+            <div>
+              <h4>Deliver</h4>
+              <p>Debug, calibrate, stress-test, and ship dependable real-world systems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Milestones -->
+    <section id="education" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Education &amp;<span>Milestones</span></h2>
+        <p class="section-sub">
+          Academic foundation in Electrical &amp; Electronics Engineering paired with hands-on hardware execution.
+        </p>
+        <a href="#contact" class="section-link">
+          Get in Touch <span class="arrow-line">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div>
+            <p class="highlight-kicker">Education</p>
+            <h3>B.E. Electrical &amp; Electronics Engineering</h3>
+            <p>
+              Pursuing undergraduate studies in EEE with a strong focus on circuit analysis, embedded systems, and smart IoT applications.
+            </p>
+          </div>
+          <div class="highlight-footer">KPRIET, Coimbatore</div>
+        </div>
+
+        <div class="highlight-card">
+          <div>
+            <p class="highlight-kicker">Experience</p>
+            <h3>1+ Year in IoT &amp; Circuit Systems</h3>
+            <p>
+              Hands-on experience building, testing, and debugging real-world IoT devices, sensor networks, and high-speed robotic systems.
+            </p>
+          </div>
+          <div class="highlight-footer">Hardware &amp; Firmware</div>
+        </div>
+
+        <div class="highlight-card">
+          <div>
+            <p class="highlight-kicker">Hackathon</p>
+            <h3>Fusion 24-Hour Hackathon</h3>
+            <p>
+              Participated in the intense 24-hour Fusion Hackathon, collaborating under tight deadlines to build and present a functional prototype.
+            </p>
+          </div>
+          <div class="highlight-footer">24-Hr Engineering Sprint</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="footer">
+      <div class="footer-grid">
+        <div class="footer-cta">
+          <h2>Let's Create<span>Something Great</span></h2>
+          <p>
+            Have an IoT, embedded systems, or circuit project in mind? Let's connect and build something impactful.
+          </p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-box">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://www.linkedin.com/in/jayasuriya-m-a3855a438"
+              alt="QR code to Jayasuriya M LinkedIn profile"
+            />
+          </div>
+          <p class="qr-label">Scan to connect on LinkedIn</p>
+        </div>
+
+        <div class="contact-list">
+          <a href="mailto:mjayasuriya1414@gmail.com" class="contact-item">
+            <span class="contact-dot">@</span>
+            <span>mjayasuriya1414@gmail.com</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jayasuriya-m-a3855a438?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item"
+          >
+            <span class="contact-dot">in</span>
+            <span>linkedin.com/in/jayasuriya-m</span>
+          </a>
+          <a href="tel:+917339057405" class="contact-item">
+            <span class="contact-dot">&#9742;</span>
+            <span>+91 73390 57405</span>
+          </a>
+          <div class="contact-item">
+            <span class="contact-dot">&#9673;</span>
+            <span>Neyveli, Cuddalore, Tamil Nadu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>&copy; 2026 Jayasuriya M</span>
+        <span>B.E. EEE &bull; KPRIET Coimbatore</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
